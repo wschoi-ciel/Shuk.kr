@@ -19,6 +19,29 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
+        {/* 단축된 URL이 생성되었을 때만 보여주는 영역 예시 */}
+          {shortUrl && (
+            <div className="mt-6 p-4 bg-gray-50 rounded-md border border-gray-200">
+              <p className="text-sm text-gray-500 mb-2">생성된 단축 URL</p>
+              <div className="flex items-center justify-between">
+                <a href={shortUrl} target="_blank" className="text-blue-600 font-medium hover:underline">
+                  {shortUrl}
+                </a>
+                
+                {/* 바로 이 버튼이 복사 기능을 실행합니다 */}
+                <button
+                  onClick={copyToClipboard}
+                  className="ml-4 p-2 text-gray-500 hover:bg-gray-200 rounded-md transition-colors"
+                  title="복사하기"
+                >
+                  📋 복사
+                </button>
+              </div>
+            </div>
+          )} 
+
+
+  
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); // 폼 제출 시 페이지 새로고침 방지
     setIsLoading(true);
@@ -77,27 +100,6 @@ export default function Home() {
             {isLoading ? '생성 중...' : 'URL 줄이기'}
           </button>
         </form>
-
-        {/* 단축된 URL이 생성되었을 때만 보여주는 영역 예시 */}
-          {shortUrl && (
-            <div className="mt-6 p-4 bg-gray-50 rounded-md border border-gray-200">
-              <p className="text-sm text-gray-500 mb-2">생성된 단축 URL</p>
-              <div className="flex items-center justify-between">
-                <a href={shortUrl} target="_blank" className="text-blue-600 font-medium hover:underline">
-                  {shortUrl}
-                </a>
-                
-                {/* 바로 이 버튼이 복사 기능을 실행합니다 */}
-                <button
-                  onClick={copyToClipboard}
-                  className="ml-4 p-2 text-gray-500 hover:bg-gray-200 rounded-md transition-colors"
-                  title="복사하기"
-                >
-                  📋 복사
-                </button>
-              </div>
-            </div>
-          )} 
 
         {error && (
           <div className="mt-6 p-4 text-red-700 bg-red-100 rounded-lg text-center">
