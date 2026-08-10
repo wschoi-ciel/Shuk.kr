@@ -1,0 +1,20 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+
+}
+
+model Url {
+  id          Int      @id @default(autoincrement()) // 고유 식별자
+  originalUrl String   // 원래의 긴 주소
+  shortCode   String   @unique // 생성된 짧은 코드 (예: 2Bi, xYz12 등)
+  clicks      Int      @default(0) // 누적 접속(클릭) 수
+  createdAt   DateTime @default(now()) // 생성 일자
+
+  @@index([shortCode]) // 짧은 코드로 조회할 때 속도를 높이기 위한 인덱스 설정
+}
