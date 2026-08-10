@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shuk.kr (슉) | Url Shortner",
+  title: "Shuk.kr (슉) | Url Shortener (by wschoi)",
   description: "긴 주소를 슉! 짧게 줄여주는 간편한 URL 단축 서비스",
 };
 
