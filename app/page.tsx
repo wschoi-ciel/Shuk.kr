@@ -2,6 +2,17 @@
 
 import { useState } from 'react';
 
+// 클립보드 복사 함수
+  const copyToClipboard = async () => {
+    try {
+      // shortUrl 부분은 실제 단축된 URL이 저장된 변수 이름으로 맞춰주세요.
+      await navigator.clipboard.writeText(shortUrl); 
+      alert("✅ 짧은 주소가 클립보드에 복사되었습니다!");
+    } catch (error) {
+      alert("❌ 복사에 실패했습니다. 직접 드래그해서 복사해 주세요.");
+    }
+  };
+
 export default function Home() {
   const [originalUrl, setOriginalUrl] = useState('');
   const [shortUrl, setShortUrl] = useState('');
@@ -66,6 +77,27 @@ export default function Home() {
             {isLoading ? '생성 중...' : 'URL 줄이기'}
           </button>
         </form>
+
+        {/* 단축된 URL이 생성되었을 때만 보여주는 영역 예시 */}
+          {shortUrl && (
+            <div className="mt-6 p-4 bg-gray-50 rounded-md border border-gray-200">
+              <p className="text-sm text-gray-500 mb-2">생성된 단축 URL</p>
+              <div className="flex items-center justify-between">
+                <a href={shortUrl} target="_blank" className="text-blue-600 font-medium hover:underline">
+                  {shortUrl}
+                </a>
+                
+                {/* 바로 이 버튼이 복사 기능을 실행합니다 */}
+                <button
+                  onClick={copyToClipboard}
+                  className="ml-4 p-2 text-gray-500 hover:bg-gray-200 rounded-md transition-colors"
+                  title="복사하기"
+                >
+                  📋 복사
+                </button>
+              </div>
+            </div>
+          )} 
 
         {error && (
           <div className="mt-6 p-4 text-red-700 bg-red-100 rounded-lg text-center">
